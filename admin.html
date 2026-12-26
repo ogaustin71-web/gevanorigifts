@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qevanori Gifts | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#211a18;--gold:#c49a4a;--cream:#fffaf3;--muted:#756b65;--line:#eee4d8;--red:#a83f52}
+*{box-sizing:border-box}body{margin:0;background:#f7f3ee;color:var(--ink);font:14px Arial,sans-serif}
+header{background:var(--ink);color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font: bold 25px Georgia,serif}.brand span{color:var(--gold)}.wrap{max-width:1180px;margin:28px auto;padding:0 18px}
+.card{background:white;border:1px solid var(--line);border-radius:8px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px #211a1808}
+.login{max-width:420px;margin:9vh auto}.muted{color:var(--muted)}label{display:block;font-weight:bold;font-size:12px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d9cec3;border-radius:4px;background:#fff;font:inherit}
+button,.btn{border:0;border-radius:4px;background:var(--ink);color:white;padding:11px 16px;font-weight:bold;cursor:pointer}
+button.gold{background:var(--gold);color:var(--ink)}button.danger{background:#a83f52}button.light{background:#eee5db;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat strong{font:28px Georgia,serif;display:block;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:var(--gold);color:var(--ink)}
+table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;color:var(--muted)}
+.tablewrap{overflow:auto}.hidden{display:none!important}.status{padding:5px 8px;border-radius:20px;background:#f2e4cf;font-size:11px}
+.notice{padding:12px;background:#fff5dd;border:1px solid #ead4a5;border-radius:5px;line-height:1.5;margin:12px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.small{font-size:12px}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}header{padding:15px}.row>*{min-width:100%}}
+</style></head>
+<body>
+<header><div class="brand">Qeva<span>nori</span> <small style="font:12px Arial;color:#d7c9bc">ADMIN</small></div><button id="logout" class="light hidden">Log out</button></header>
+<div id="loginPanel" class="wrap login">
+ <div class="card">
+  <h2 style="font-family:Georgia,serif">Admin sign in</h2>
+  <p class="muted">Private management area for Qevanori Gifts.</p>
+  <div class="notice">Use the admin email <b>chiefaustinke@gmail.com</b>. Create your password privately in Supabase Authentication; this page does not contain or store your password.</div>
+  <label>Email</label><input id="email" type="email" value="chiefaustinke@gmail.com" autocomplete="username">
+  <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your private password">
+  <p><button id="loginBtn" class="gold">Sign in</button></p><p id="loginMsg" class="muted small"></p>
+ </div>
+</div>
+<div id="app" class="wrap hidden">
+ <div class="notice" id="configNotice">Connect your Supabase project using the URL and anon key in this file, then run the supplied SQL setup script.</div>
+ <div class="stats">
+  <div class="card stat">Total orders<strong id="statOrders">0</strong></div>
+  <div class="card stat">New orders<strong id="statNew">0</strong></div>
+  <div class="card stat">Products<strong id="statProducts">0</strong></div>
+  <div class="card stat">Order value<strong id="statValue">KSh 0</strong></div>
+ </div>
+ <div class="tabs">
+  <button class="active" data-tab="orders">Orders</button><button data-tab="products">Products</button><button data-tab="settings">Setup</button>
+ </div>
+ <section id="ordersTab" class="card">
+  <div class="row"><div><h2>Customer orders</h2><p class="muted small">Orders submitted from the connected customer website.</p></div><button id="refreshOrders" class="light">Refresh</button></div>
+  <div class="tablewrap"><table><thead><tr><th>Reference / Date</th><th>Customer</th><th>Items / Notes</th><th>Total</th><th>Status</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5">No orders loaded yet.</td></tr></tbody></table></div>
+ </section>
+ <section id="productsTab" class="card hidden">
+  <h2>Manage products</h2><p class="muted small">Products saved here appear on the customer website once both pages use the same Supabase project.</p>
+  <form id="productForm">
+   <input type="hidden" id="productId">
+   <div class="formgrid">
+    <div><label>Product name</label><input id="pName" required></div>
+    <div><label>Price (KSh)</label><input id="pPrice" type="number" min="1" required></div>
+    <div><label>Category</label><input id="pCategory" placeholder="Luxury, Affordable, For her..."></div>
+    <div><label>Image URL</label><input id="pImage" type="url" placeholder="https://..."></div>
+    <div class="full"><label>Description</label><textarea id="pDescription" rows="2"></textarea></div>
+    <div><label>Visibility</label><select id="pActive"><option value="true">Visible on website</option><option value="false">Hidden</option></select></div>
+   </div><p class="row"><button class="gold" type="submit">Save product</button><button type="button" id="clearProduct" class="light">Clear</button></p>
+  </form>
+  <div class="tablewrap"><table><thead><tr><th>Product</th><th>Price</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+ </section>
+ <section id="settingsTab" class="card hidden"><h2>Connection status</h2><p id="connectionStatus">Not connected.</p><p class="muted small">Business: Qevanori Gifts · Eldoret delivery only · WhatsApp 0745 383 520 · chiefaustinke@gmail.com</p><p class="muted small">Never share your Supabase service_role key. Only use the anon/public key in these browser files.</p></section>
+</div>
+<script>
+const SUPABASE_URL="https://uwfvhphqaarcseltmmsb.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_psEXM4B0lV1a5LPJ4HIRDA_BGwgf4VX";
+const ADMIN_EMAIL="chiefaustinke@gmail.com";
+const configured=!!(window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_"));
+const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id);
+const money=n=>"KSh "+Number(n||0).toLocaleString("en-KE");
+let products=[];
+function msg(s){$("loginMsg").textContent=s}
+function showApp(){ $("loginPanel").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden"); }
+function showLogin(){ $("app").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("logout").classList.add("hidden"); }
+async function checkSession(){
+ if(!db){msg("Supabase is not connected yet. Complete the setup steps first.");return}
+ const {data:{session}}=await db.auth.getSession();
+ if(session){if(session.user.email.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();msg("This account is not authorized as the Qevanori administrator.");return}showApp();await refreshAll()}
+}
+$("loginBtn").onclick=async()=>{
+ if(!db){msg("First add your Supabase Project URL and anon key to this file.");return}
+ const email=$("email").value.trim().toLowerCase(),password=$("password").value;
+ if(email!==ADMIN_EMAIL){msg("Use the authorized admin email.");return}
+ $("loginBtn").disabled=true;msg("Signing in...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=false;
+ if(error){msg(error.message);return}
+ if(data.user.email.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();msg("Not authorized.");return}
+ $("password").value="";showApp();await refreshAll();
+};
+$("logout").onclick=async()=>{if(db)await db.auth.signOut();showLogin();msg("You have signed out.")};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));
+ ["orders","products","settings"].forEach(t=>$(t+"Tab").classList.toggle("hidden",t!==b.dataset.tab));
+});
+async function refreshAll(){if(!db)return; $("configNotice").classList.add("hidden");$("connectionStatus").textContent="Connected to Supabase.";
+ await Promise.all([loadOrders(),loadProducts()]);}
+async function loadOrders(){
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+ if(error){$("ordersBody").innerHTML=`<tr><td colspan="5">${escapeHtml(error.message)}</td></tr>`;return}
+ const rows=data||[];$("statOrders").textContent=rows.length;$("statNew").textContent=rows.filter(x=>x.status==="New").length;
+ $("statValue").textContent=money(rows.reduce((s,x)=>s+Number(x.total||0),0));
+ $("ordersBody").innerHTML=rows.length?rows.map(o=>`<tr><td><b>${escapeHtml(o.order_ref||"")}</b><br><span class="muted small">${new Date(o.created_at).toLocaleString()}</span><br><span class="status">${escapeHtml(o.order_type||"Order")}</span></td><td><b>${escapeHtml(o.customer_name||"")}</b><br>${escapeHtml(o.customer_phone||"")}<br>${escapeHtml(o.customer_email||"")}<br>${escapeHtml(o.delivery_location||"")}</td><td>${escapeHtml(JSON.stringify(o.items||[]))}<br><span class="muted small">${escapeHtml(o.notes||"")}</span></td><td><b>${money(o.total)}</b></td><td><select onchange="updateStatus('${o.id}',this.value)">${["New","Confirmed","Preparing","Ready","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join(""):'<tr><td colspan="5">No customer orders yet.</td></tr>';
+}
+async function updateStatus(id,status){const {error}=await db.from("orders").update({status}).eq("id",id);if(error)alert(error.message);else await loadOrders()}
+async function loadProducts(){
+ const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
+ if(error){$("productsBody").innerHTML=`<tr><td colspan="4">${escapeHtml(error.message)}</td></tr>`;return}
+ products=data||[];$("statProducts").textContent=products.length;
+ $("productsBody").innerHTML=products.map(p=>`<tr><td><b>${escapeHtml(p.name)}</b><br><span class="muted small">${escapeHtml(p.description||"")}</span></td><td>${money(p.price)}</td><td>${p.active?"Visible":"Hidden"}</td><td><button class="light" onclick="editProduct('${p.id}')">Edit</button> <button class="danger" onclick="deleteProduct('${p.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="4">No products yet. Add your first product above.</td></tr>';
+}
+$("productForm").onsubmit=async e=>{
+ e.preventDefault();const id=$("productId").value;
+ const row={name:$("pName").value.trim(),price:Number($("pPrice").value),category:$("pCategory").value.trim(),image:$("pImage").value.trim(),description:$("pDescription").value.trim(),active:$("pActive").value==="true"};
+ const q=id?db.from("products").update(row).eq("id",id):db.from("products").insert(row);
+ const {error}=await q;if(error){alert(error.message);return}clearProduct();await loadProducts();
+};
+window.editProduct=id=>{const p=products.find(x=>x.id===id);if(!p)return;$("productId").value=p.id;$("pName").value=p.name;$("pPrice").value=p.price;$("pCategory").value=p.category||"";$("pImage").value=p.image||"";$("pDescription").value=p.description||"";$("pActive").value=String(p.active);window.scrollTo({top:0,behavior:"smooth"})};
+window.deleteProduct=async id=>{if(!confirm("Delete this product?"))return;const {error}=await db.from("products").delete().eq("id",id);if(error)alert(error.message);else await loadProducts()};
+function clearProduct(){$("productForm").reset();$("productId").value=""}
+$("clearProduct").onclick=clearProduct;$("refreshOrders").onclick=loadOrders;
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+checkSession();
+</script></body></html>

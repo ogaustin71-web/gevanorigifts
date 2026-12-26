@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Qevanori Gifts Kenya — luxury, affordable and personalized gift boxes for every special moment.">
+<title>Qevanori Gifts | Every Gift Has a Story</title>
+<style>
+:root{--ink:#211a18;--gold:#c49a4a;--cream:#fffaf3;--rose:#a83f52;--muted:#756b65;--line:#eee4d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.top{background:#211a18;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.5px}
+header{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:Georgia,serif;font-size:27px;font-weight:bold;color:#251d19}.logo span{color:var(--gold)}
+nav{display:flex;gap:22px;font-size:13px;color:#514740}nav a:hover{color:var(--rose)}
+.menu{display:none;border:0;background:none;font-size:24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 20px;border:0;border-radius:3px;cursor:pointer;font-weight:bold;font-size:13px}
+.btn.gold{background:var(--gold);color:#211a18}.btn.outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.hero{background:linear-gradient(110deg,rgba(25,17,15,.83),rgba(25,17,15,.28)),url('https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:510px;display:flex;align-items:center;color:#fff}
+.hero-inner{max-width:1160px;margin:auto;padding:75px 24px;width:100%}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:#e8c98b;font-weight:bold}
+h1{font:clamp(42px,6vw,68px)/1.05 Georgia,serif;max-width:650px;margin:18px 0}.hero p{max-width:520px;line-height:1.8;color:#f3eae1;font-size:16px;margin-bottom:28px}
+.wrap{max-width:1160px;margin:auto;padding:70px 22px}.center{text-align:center}.section-tag{color:var(--rose);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
+h2{font:clamp(30px,4vw,42px) Georgia,serif;margin:12px 0 14px}.intro{max-width:650px;margin:0 auto 35px;color:var(--muted);line-height:1.7;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--cream);padding:28px;border:1px solid var(--line);min-height:180px}.tile .icon{font-size:30px}.tile h3{font:22px Georgia,serif;margin:15px 0 8px}.tile p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 16px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{border:1px solid var(--line);background:#fff}.product img{width:100%;height:220px;object-fit:cover;background:#f5eee6}.product-body{padding:18px}.product h3{font:21px Georgia,serif;margin:0 0 7px}.product p{font-size:13px;line-height:1.55;color:var(--muted);min-height:40px}.price{font-weight:bold;color:var(--rose);margin:12px 0}.product .btn{width:100%;text-align:center}
+.pill{display:inline-block;background:#f7eee5;padding:6px 9px;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.occasion-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}.occasion-list span{border:1px solid var(--line);padding:11px 15px;font-size:13px;background:#fff}
+.custom{background:#f8f1e8}.builder{max-width:760px;margin:28px auto 0;background:#fff;padding:28px;border:1px solid var(--line)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:bold}.field input,.field select,.field textarea{border:1px solid #ddd2c7;padding:12px;background:#fff;border-radius:2px;width:100%}.field textarea{min-height:85px;resize:vertical}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.check{font-size:13px;color:#554b44}.check input{width:auto;margin-right:7px}.total{font:26px Georgia,serif;margin:20px 0;color:var(--rose)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}.step{text-align:center;padding:20px 12px}.step b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f2e4cf;color:#7b5420}.step h3{font:18px Georgia,serif}.step p{font-size:12px;color:var(--muted);line-height:1.6}
+.cta{background:#241c19;color:white;text-align:center;padding:58px 22px}.cta h2{color:#fff}.cta p{color:#e4d9ce;line-height:1.7}
+footer{background:#171210;color:#ddd;padding:42px 22px}.foot{max-width:1160px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.foot h3{font:22px Georgia,serif;color:#fff}.foot p,.foot a{font-size:12px;color:#c9bdb4;line-height:1.9;display:block}.copyright{max-width:1160px;margin:25px auto 0;border-top:1px solid #493d35;padding-top:18px;font-size:11px;color:#a99a8f}
+.note{font-size:11px;color:#86796f;margin-top:12px;line-height:1.5}
+@media(max-width:760px){nav{display:none;position:absolute;top:66px;left:0;right:0;background:#fff;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav>.btn{display:none}.grid,.products{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.grid,.products,.formgrid,.foot{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{min-height:470px}.wrap{padding:52px 18px}.builder{padding:18px}.steps{gap:4px}}
+</style>
+</head>
+<body>
+<div class="top">THOUGHTFUL GIFTS • PROUDLY KENYAN 🇰🇪 • CURRENTLY SERVING ELDORET</div>
+<header><div class="nav">
+<a class="logo" href="#">Qeva<span>nori</span></a>
+<button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="#home">Home</a><a href="#collections">Collections</a><a href="#occasions">Occasions</a><a href="#customize">Customize</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<a class="btn gold" href="#cart">Cart (<span id="cartCount">0</span>)</a>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+<div class="eyebrow">A little box. A big feeling.</div>
+<h1>Every gift has a story.</h1>
+<p>Discover thoughtful gift boxes for birthdays, romance, celebrations and the people who matter. Choose a ready-made gift or create something personal.</p>
+<a class="btn gold" href="#collections">Explore our gifts</a>
+</div></section>
+
+<section class="wrap center" id="collections">
+<div class="section-tag">Find your perfect gift</div><h2>Choose your gift experience</h2>
+<p class="intro">Choose the kind of gifting experience you want. You can browse one service or explore everything.</p>
+<div class="grid">
+<div class="tile"><div class="icon">✨</div><h3>Luxury Gift Boxes</h3><p>Premium presentation and carefully selected treats for unforgettable occasions.</p><a href="#products">Explore luxury →</a></div>
+<div class="tile"><div class="icon">🎀</div><h3>Affordable Gift Boxes</h3><p>Lovely, thoughtful gifts at friendly prices. Big feelings don't need a big budget.</p><a href="#products">Explore affordable →</a></div>
+<div class="tile"><div class="icon">💝</div><h3>Customized Gifts</h3><p>Choose the items, colours and message to create a gift that feels personal.</p><a href="#customize">Build your gift →</a></div>
+<div class="tile"><div class="icon">🎁</div><h3>All-in-One Gift Shopping</h3><p>Explore luxury, affordable and customized gifts together in one place.</p><a href="#products">Explore all gifts →</a></div>
+</div>
+</section>
+
+<section class="wrap" id="products" style="padding-top:15px">
+<div class="center"><div class="section-tag">Gift collection</div><h2>Gifts for every kind of love</h2><p class="intro">A starting collection of gift ideas. Final contents and prices can be confirmed when you launch.</p></div>
+<div class="products">
+<article class="product"><img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80" alt="Birthday gift arrangement"><div class="product-body"><span class="pill">Celebrate</span><h3>Birthday Gift Box</h3><p>A cheerful surprise with treats, a birthday card and thoughtful extras.</p><div class="price">From KSh 1,500</div><button class="btn" type="button" onclick="addToCart(this)" data-name="Birthday Gift Box" data-price="1500">Add to cart</button></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=700&q=80" alt="Romantic roses"><div class="product-body"><span class="pill">For someone special</span><h3>Romantic Gift Box</h3><p>Roses, chocolates and a personal message for a memorable surprise.</p><div class="price">From KSh 2,000</div><button class="btn" type="button" onclick="addToCart(this)" data-name="Romantic Gift Box" data-price="2000">Add to cart</button></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80" alt="Gift accessories"><div class="product-body"><span class="pill">For him</span><h3>Men's Gift Box</h3><p>A smart mix of useful accessories, grooming treats and a greeting card.</p><div class="price">From KSh 1,800</div><button class="btn" type="button" onclick="addToCart(this)" data-name="Men\'s Gift Box" data-price="1800">Add to cart</button></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80" alt="Women's gift inspiration"><div class="product-body"><span class="pill">For her</span><h3>Women's Gift Box</h3><p>A lovely selection of self-care treats, accessories and sweet surprises.</p><div class="price">From KSh 1,800</div><button class="btn" type="button" onclick="addToCart(this)" data-name="Women\'s Gift Box" data-price="1800">Add to cart</button></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80" alt="Anniversary celebration"><div class="product-body"><span class="pill">Together</span><h3>Anniversary Gift Box</h3><p>Celebrate shared memories with a personal keepsake and special treats.</p><div class="price">From KSh 2,200</div><button class="btn" type="button" onclick="addToCart(this)" data-name="Anniversary Gift Box" data-price="2200">Add to cart</button></div></article>
+<article class="product"><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=700&q=80" alt="Baby shower gift"><div class="product-body"><span class="pill">New beginnings</span><h3>Baby Shower Gift</h3><p>A sweet welcome for baby, with practical little gifts and a warm message.</p><div class="price">From KSh 1,700</div><button class="btn" type="button" onclick="addToCart(this)" data-name="Baby Shower Gift" data-price="1700">Add to cart</button></div></article>
+</div>
+</section>
+
+
+<section class="wrap" id="cart">
+<div class="center"><div class="section-tag">Your shopping basket</div><h2>Shopping cart & checkout</h2>
+<p class="intro">Add gifts to your cart, review your order and send your checkout request. All prices are in Kenyan Shillings (KSh).</p></div>
+<div class="builder" style="max-width:850px">
+<div id="cartItems"><p>Your cart is empty. Add a gift from our collection to get started.</p></div>
+<div class="total">Subtotal: <span id="cartTotal">KSh 0</span></div>
+<form id="checkoutForm">
+<div class="formgrid">
+<div class="field"><label for="buyerName">Full name</label><input id="buyerName" required placeholder="Your full name"></div>
+<div class="field"><label for="buyerPhone">Phone / WhatsApp</label><input id="buyerPhone" required placeholder="07XX XXX XXX"></div>
+<div class="field"><label for="buyerEmail">Email (optional)</label><input id="buyerEmail" type="email" placeholder="you@example.com"></div>
+<div class="field"><label for="buyerLocation">Delivery location</label><input id="buyerLocation" required placeholder="Town, estate or area"></div>
+<div class="field full"><label for="buyerNotes">Order notes (optional)</label><textarea id="buyerNotes" placeholder="Recipient name, delivery date or gift message"></textarea></div>
+</div>
+<p class="note">This prototype sends an order request through WhatsApp. Payment and delivery are confirmed directly with Qevanori Gifts. M-Pesa checkout will be connected after you choose and set up a payment provider.</p>
+<button class="btn gold" type="submit">Continue checkout on WhatsApp</button>
+</form>
+</div>
+</section>
+
+<section class="wrap center" id="occasions" style="background:#fffaf3;max-width:none">
+<div style="max-width:1160px;margin:auto"><div class="section-tag">There is always a reason</div><h2>Shop by occasion</h2><p class="intro">For milestones, surprises and just-because moments.</p>
+<div class="occasion-list">
+<span>🎓 Graduation</span><span>🏆 Exam success</span><span>💍 Wedding</span><span>🌸 Bridal shower</span><span>👶 New baby</span><span>💌 Valentine's Day</span><span>🌷 Mother's Day</span><span>👔 Father's Day</span><span>🎄 Christmas</span><span>🙏 Thank you</span><span>❤️ Apology</span><span>🎉 Congratulations</span><span>🏡 Housewarming</span><span>🏢 Corporate gifts</span><span>🌻 Get well soon</span><span>🎂 Birthday</span><span>🥂 Anniversary</span><span>🎁 Just because</span>
+</div></div>
+</section>
+
+<section class="custom" id="customize"><div class="wrap center">
+<div class="section-tag">Made your way</div><h2>Create your own gift box</h2><p class="intro">Choose a few favourites and tell us what you have in mind. We'll confirm availability and your final quote before payment.</p>
+<div class="builder">
+<form id="giftForm">
+<div class="formgrid">
+<div class="field"><label for="box">Gift box style</label><select id="box"><option value="800">Standard box — KSh 800</option><option value="1300">Premium box — KSh 1,300</option><option value="1800">Luxury box — KSh 1,800</option></select></div>
+<div class="field"><label for="colour">Preferred colour</label><select id="colour"><option>Black & gold</option><option>Pink & white</option><option>Red & gold</option><option>White & silver</option><option>Surprise me</option></select></div>
+<div class="field full"><label>Add items (sample planning prices)</label>
+<div class="checks">
+<label class="check"><input type="checkbox" name="item" value="350" data-name="Chocolate"> Chocolates (+ KSh 350)</label>
+<label class="check"><input type="checkbox" name="item" value="500" data-name="Teddy bear"> Teddy bear (+ KSh 500)</label>
+<label class="check"><input type="checkbox" name="item" value="600" data-name="Perfume"> Perfume (+ KSh 600)</label>
+<label class="check"><input type="checkbox" name="item" value="400" data-name="Flowers"> Flowers (+ KSh 400)</label>
+<label class="check"><input type="checkbox" name="item" value="250" data-name="Greeting card"> Greeting card (+ KSh 250)</label>
+<label class="check"><input type="checkbox" name="item" value="500" data-name="Wallet"> Wallet (+ KSh 500)</label>
+<label class="check"><input type="checkbox" name="item" value="700" data-name="Watch"> Watch (+ KSh 700)</label>
+</div></div>
+<div class="field"><label for="occasion">Occasion</label><select id="occasion"><option>Birthday</option><option>Romantic surprise</option><option>Anniversary</option><option>Graduation / exam success</option><option>Baby shower / newborn</option><option>Wedding / bridal shower</option><option>Thank you / congratulations</option><option>Other</option></select></div>
+<div class="field"><label for="name">Your name</label><input id="name" placeholder="Enter your name" required></div>
+<div class="field full"><label for="message">Gift message / special requests</label><textarea id="message" placeholder="Write the message you'd like included..."></textarea></div>
+<div class="field"><label for="delivery">Delivery area</label><input id="delivery" placeholder="e.g. Eldoret town"></div>
+<div class="field"><label for="phone">Your phone / WhatsApp</label><input id="phone" placeholder="07XX XXX XXX" required></div>
+</div>
+<div class="total">Estimated total: <span id="total">KSh 800</span></div>
+<button class="btn gold" type="submit">Send my gift enquiry on WhatsApp</button>
+<p class="note">Prices shown are illustrative placeholders, not supplier quotes. Delivery is not included. Qevanori Gifts will confirm stock, final pricing and delivery before you pay.</p>
+</form></div>
+</div></section>
+
+<section class="wrap center" id="about"><div class="section-tag">Simple and thoughtful</div><h2>How Qevanori Gifts works</h2><p class="intro">A smooth gifting experience, from choosing the surprise to sending it with love.</p>
+<div class="steps"><div class="step"><b>1</b><h3>Choose</h3><p>Pick a gift box or start a custom order.</p></div><div class="step"><b>2</b><h3>Personalize</h3><p>Select items, colours and your message.</p></div><div class="step"><b>3</b><h3>Confirm</h3><p>We confirm availability, price and delivery.</p></div><div class="step"><b>4</b><h3>Surprise</h3><p>Your gift is prepared for collection or delivery.</p></div></div>
+</section>
+<section class="cta" id="contact"><div class="section-tag">Let's make someone smile</div><h2>Have a special moment coming up?</h2><p>Tell us who you're celebrating and we'll help you put together a thoughtful gift.</p><a class="btn gold" href="#customize">Start a gift order</a><p class="note">Order on WhatsApp: <a href="https://wa.me/254745383520">0745 383 520</a> · Email: <a href="mailto:chiefaustinke@gmail.com">chiefaustinke@gmail.com</a></p></section>
+</main>
+<footer><div class="foot"><div><div class="logo" style="color:white">Qeva<span>nori</span></div><p>Every Gift Has a Story.<br>Thoughtful gift boxes for life's big and little celebrations.</p></div><div><h3>Explore</h3><a href="#collections">Gift collections</a><a href="#occasions">Occasions</a><a href="#customize">Customize a gift</a></div><div><h3>Customer care</h3><a href="#contact">Contact us</a><a href="#about">How it works</a><a href="admin.html">Admin dashboard</a><p>WhatsApp: <a href="https://wa.me/254745383520">0745 383 520</a></p><p>Email: <a href="mailto:chiefaustinke@gmail.com">chiefaustinke@gmail.com</a></p><p>Proudly Kenyan 🇰🇪 • Currently delivering in Eldoret</p></div></div><div class="copyright">© <span id="year"></span> Qevanori Gifts. All rights reserved. Prices and product availability are confirmed at order time.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Add your Supabase Project URL and anon/public key after creating the project.
+// These are public browser values; NEVER put a service_role key in either website file.
+const SUPABASE_URL = "https://uwfvhphqaarcseltmmsb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_psEXM4B0lV1a5LPJ4HIRDA_BGwgf4VX";
+const supabaseReady = !!(window.supabase && SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_"));
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const base=()=>Number(document.getElementById('box').value);
+function updateTotal(){let sum=base();document.querySelectorAll('input[name="item"]:checked').forEach(x=>sum+=Number(x.value));document.getElementById('total').textContent='KSh '+sum.toLocaleString('en-KE')}
+document.querySelectorAll('#giftForm input[name="item"],#box').forEach(x=>x.addEventListener('change',updateTotal));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Load products from the shared online database when configured.
+// The local browser copy remains only as a demo fallback until Supabase is connected.
+async function loadManagedProducts(){
+ try{
+  let saved = null;
+  if(db){
+   const {data,error}=await db.from('products').select('*').eq('active',true).order('created_at',{ascending:false});
+   if(!error && data && data.length) saved=data;
+  }
+  if(!saved) saved=JSON.parse(localStorage.getItem('qevanori_products')||'null');
+  if(!Array.isArray(saved)||!saved.length) return;
+  const grid=document.querySelector('#products .products');
+  grid.innerHTML=saved.filter(x=>x.active!==false).map(x=>`<article class="product"><img src="${(x.image||'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80').replaceAll('&','&amp;').replaceAll('"','&quot;')}" alt="Gift product"><div class="product-body"><span class="pill">${escapeHtml(x.category||'Gift')}</span><h3>${escapeHtml(x.name)}</h3><p>${escapeHtml(x.description||'A thoughtful gift for a special moment.')}</p><div class="price">${money(x.price)}</div><button class="btn" type="button" onclick="addToCart(this)" data-name="${escapeHtml(x.name)}" data-price="${Number(x.price)}">Add to cart</button></div></article>`).join('');
+ }catch(e){console.warn('Could not load managed products',e)}
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+loadManagedProducts();
+let cart=[];
+function money(n){return 'KSh '+Number(n).toLocaleString('en-KE')}
+function addToCart(button){
+ const name=button.dataset.name, price=Number(button.dataset.price);
+ const existing=cart.find(x=>x.name===name);
+ if(existing) existing.qty++; else cart.push({name,price,qty:1});
+ renderCart();
+ document.getElementById('cart').scrollIntoView({behavior:'smooth'});
+}
+function changeQty(index,delta){
+ cart[index].qty+=delta;
+ if(cart[index].qty<=0) cart.splice(index,1);
+ renderCart();
+}
+function renderCart(){
+ const area=document.getElementById('cartItems');
+ const count=cart.reduce((n,x)=>n+x.qty,0);
+ document.getElementById('cartCount').textContent=count;
+ const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+ document.getElementById('cartTotal').textContent=money(total);
+ if(!cart.length){area.innerHTML='<p>Your cart is empty. Add a gift from our collection to get started.</p>';return}
+ area.innerHTML=cart.map((x,i)=>`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 0"><div><b>${x.name}</b><div class="note">${money(x.price)} each</div></div><div><button type="button" class="btn outline" onclick="changeQty(${i},-1)" style="padding:6px 10px">−</button> ${x.qty} <button type="button" class="btn outline" onclick="changeQty(${i},1)" style="padding:6px 10px">+</button></div><b>${money(x.price*x.qty)}</b></div>`).join('');
+}
+document.getElementById('checkoutForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!cart.length){alert('Your cart is empty. Please add a gift first.');return}
+ const phone='254745383520'; // Qevanori Gifts WhatsApp number, Kenya format without +.
+ const order=cart.map(x=>`${x.name} x${x.qty} — ${money(x.price*x.qty)}`).join('\n');
+ const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
+ const customer={name:document.getElementById('buyerName').value,phone:document.getElementById('buyerPhone').value,email:document.getElementById('buyerEmail').value,location:document.getElementById('buyerLocation').value,notes:document.getElementById('buyerNotes').value};
+ const record={id:'QV'+Date.now(),createdAt:new Date().toISOString(),customer,items:cart.map(x=>({...x})),total,status:'New'};
+ try{const all=JSON.parse(localStorage.getItem('qevanori_orders')||'[]');all.unshift(record);localStorage.setItem('qevanori_orders',JSON.stringify(all));}catch(err){console.warn('Order could not be saved locally',err)}
+ if(db){
+  db.from('orders').insert({order_ref:record.id,customer_name:customer.name,customer_phone:customer.phone,
+   customer_email:customer.email,delivery_location:customer.location,items:record.items,total:record.total,
+   notes:customer.notes,status:'New',order_type:'Website order'})
+   .then(({error})=>{if(error) console.error('Online order save failed:',error)});
+ }
+ const details=`Hello Qevanori Gifts! I would like to place an order.\nOrder reference: ${record.id}\n\n${order}\n\nSubtotal: ${money(total)}\nName: ${customer.name}\nPhone: ${customer.phone}\nEmail: ${customer.email}\nDelivery location: ${customer.location}\nNotes: ${customer.notes}\n\nPlease confirm availability, delivery fee and M-Pesa payment details.`;
+ if(phone.includes('X')){alert('Demo checkout: add your Qevanori Gifts WhatsApp number in the website code to activate order sending. Your cart and checkout form are ready for connection.');return}
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(details)}`,'_blank');
+});
+document.getElementById('giftForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const chosen=[...document.querySelectorAll('input[name="item"]:checked')].map(x=>x.dataset.name);
+ const phone='254745383520'; // Qevanori Gifts WhatsApp number, Kenya format without +.
+ const customRecord={id:'QC'+Date.now(),createdAt:new Date().toISOString(),type:'Custom gift enquiry',customer:{name:document.getElementById('name').value,phone:document.getElementById('phone').value,location:document.getElementById('delivery').value},items:[{name:document.getElementById('box').selectedOptions[0].text+'; '+(chosen.join(', ')||'Items to discuss'),qty:1,price:Number(document.getElementById('total').textContent.replace(/[^0-9]/g,''))}],total:Number(document.getElementById('total').textContent.replace(/[^0-9]/g,'')),notes:'Colour: '+document.getElementById('colour').value+' | Occasion: '+document.getElementById('occasion').value+' | Message: '+document.getElementById('message').value,status:'New'};
+ try{const all=JSON.parse(localStorage.getItem('qevanori_orders')||'[]');all.unshift(customRecord);localStorage.setItem('qevanori_orders',JSON.stringify(all));}catch(err){console.warn('Enquiry could not be saved locally',err)}
+ if(db){
+  db.from('orders').insert({order_ref:customRecord.id,customer_name:customRecord.customer.name,
+   customer_phone:customRecord.customer.phone,delivery_location:customRecord.customer.location,
+   items:customRecord.items,total:customRecord.total,notes:customRecord.notes,status:'New',
+   order_type:'Custom gift enquiry'})
+   .then(({error})=>{if(error) console.error('Online enquiry save failed:',error)});
+ }
+ const details=`Hello Qevanori Gifts! I'd like a gift quote.\nReference: ${customRecord.id}\nName: ${customRecord.customer.name}\nPhone: ${customRecord.customer.phone}\nBox: ${document.getElementById('box').selectedOptions[0].text}\nColour: ${document.getElementById('colour').value}\nItems: ${chosen.join(', ')||'Please advise'}\nOccasion: ${document.getElementById('occasion').value}\nMessage: ${document.getElementById('message').value}\nDelivery area: ${document.getElementById('delivery').value}\nEstimated total: ${document.getElementById('total').textContent}\nPlease confirm availability and final price.`;
+ if(phone.includes('X')){alert('Demo form: add your business WhatsApp number in the website code to activate ordering.');return}
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(details)}`,'_blank');
+});
+</script>
+</body></html>
